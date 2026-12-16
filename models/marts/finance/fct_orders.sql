@@ -8,10 +8,10 @@ payments as (
 
 order_payments as (
     select
-        order_id,
-        sum (case when payment_status = 'success' then payment_amount end) as amount
+        orderid as order_id,
+        sum (case when paymentmethod = 'success' then amount end) as amount
 
-    from payments
+    from {{ source('stripe', 'payment') }}
     group by 1
 ),
 
