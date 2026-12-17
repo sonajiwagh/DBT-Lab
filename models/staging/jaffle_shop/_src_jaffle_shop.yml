@@ -2,6 +2,7 @@ sources:
   - name: jaffle_shop
     database: raw
     schema: jaffle_shop
+    description: A clone a postgrey application database
     config:
       freshness:
         warn_after:
@@ -13,7 +14,21 @@ sources:
       loaded_at_field: _ETL_LOADED_AT
     tables:
       - name: customers
+        description: Raw customer data
+        columns:
+          - name: id
+            description: Primary key for customer data  
+            data_tests:
+              - unique
+              - not_null
       - name: orders
+        description: raw order data
+        columns:
+          - name: id
+            description: Primary key for order data
+            data_tests:
+              - unique
+              - not_null
 
       
 
